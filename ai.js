@@ -6,7 +6,7 @@ const oa=(id,base,re)=>async p=>{const h={Authorization:'Bearer '+keys[id]};let 
 if(re){const l=await api(base+'/models',h);const m=l.data.filter(x=>re.test(x.id)).pop();if(!m)throw Error('મોડેલ ન મળ્યું');model=m.id}
 const j=await api(base+'/chat/completions',h,{model,messages:[{role:'system',content:SYS},{role:'user',content:p}]});return j.choices[0].message.content};
 const AI={gemini:async(p,f)=>{const B='https://generativelanguage.googleapis.com/v1beta/',h={'x-goog-api-key':keys.gemini};
-const all=(await api(B+'models?pageSize=200',h)).models.filter(x=>x.supportedGenerationMethods.includes('generateContent')&&/flash/.test(x.name)&&!/image|tts|audio|live/.test(x.name));
+const all=(await api(B+'models?pageSize=200',h)).models.filter(x=>(x.supportedGenerationMethods||['generateContent']).includes('generateContent')&&/flash/.test(x.name)&&!/image|tts|audio|live/.test(x.name));
 const st=all.filter(x=>/gemini-[\d.]+-flash$/.test(x.name)).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));const m=st.pop()||all.pop();
 const j=await api(B+m.name+':generateContent',h,{systemInstruction:{parts:[{text:SYS}]},contents:[{parts:[{text:p},...(f?[{inline_data:f}]:[])]}]});return j.candidates[0].content.parts.map(x=>x.text||'').join('')},
 groq:oa('groq','https://api.groq.com/openai/v1',/llama.*(versatile|instant)|gpt-oss-(20|120)b$/),
