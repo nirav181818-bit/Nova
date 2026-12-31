@@ -104,3 +104,4 @@ body.voice #reactor,body.chatting #reactor{opacity:0;visibility:hidden}
 #plus,#menu,.sheet{background:#080d1cf2;border:1px solid #38e8ff55;box-shadow:0 0 34px #38e8ff22}#plus i{background:#13213f}
 .sheet input{background:#03060f;border-color:#38e8ff44}.pill{background:#13213f;border:1px solid #38e8ff55}
 @media (prefers-reduced-motion:reduce){.m,.b.wait{animation:none}}
+body.voice #vbar{z-index:8}
