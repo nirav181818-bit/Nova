@@ -55,7 +55,7 @@ const runCode=code=>new Promise(res=>{
  const done=v=>{clearTimeout(t);removeEventListener('message',on);f.remove();res(v)};
  const on=e=>e.source===f.contentWindow&&done(e.data);
  const t=setTimeout(()=>done('Timeout (4s)'),4000);addEventListener('message',on);
- f.srcdoc=`<script>const w=new Worker(URL.createObjectURL(new Blob([${JSON.stringify(src).replace(/</g,'\\u003c')}])));w.onmessage=e=>parent.postMessage(e.data,'*');w.onerror=e=>parent.postMessage(e.message,'*')<\/script>`;
+ f.srcdoc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:"><script>const w=new Worker(URL.createObjectURL(new Blob([${JSON.stringify(src).replace(/</g,'\\u003c')}])));w.onmessage=e=>parent.postMessage(e.data,'*');w.onerror=e=>parent.postMessage(e.message,'*')<\/script>`;
  document.body.append(f);
 });
 async function engineer(goal){
